@@ -1,0 +1,30 @@
+{
+  "request": {
+    "appointment_minute": 100,
+    "arrival_minute": 90,
+    "departure_minute": 230,
+    "free_minutes": 60,
+    "interval_minutes": 15,
+    "interval_cents": 2500,
+    "cap_cents": 7000,
+    "excluded": [
+      [
+        110,
+        120
+      ],
+      [
+        115,
+        130
+      ]
+    ]
+  },
+  "result": {
+    "clock_start_minute": 100,
+    "dwell_minutes": 130,
+    "excluded_minutes": 20,
+    "detention_minutes": 50,
+    "billable_intervals": 4,
+    "uncapped_cents": 10000,
+    "charge_cents": 7000
+  }
+}

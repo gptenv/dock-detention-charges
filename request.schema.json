@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "appointment_minute": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "arrival_minute": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "departure_minute": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "free_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "interval_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000
+    },
+    "interval_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+    },
+    "cap_cents": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "excluded": {
+      "maxItems": 150,
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  },
+  "required": [
+    "appointment_minute",
+    "arrival_minute",
+    "departure_minute",
+    "free_minutes",
+    "interval_minutes",
+    "interval_cents",
+    "cap_cents",
+    "excluded"
+  ],
+  "additionalProperties": false
+}
